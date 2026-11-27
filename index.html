@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>3D 贪吃蛇 · Snake 3D</title>
+  <meta name="description" content="基于 Three.js 的 3D 贪吃蛇游戏：俯视 / 追尾双视角，支持键盘与触屏操作。" />
+  <meta name="theme-color" content="#0b1a1f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 贪吃蛇游戏画面"></canvas>
+
+  <header class="hud" aria-live="polite">
+    <div class="stat"><span class="label">得分</span><span id="score" class="value">0</span></div>
+    <div class="stat"><span class="label">长度</span><span id="length" class="value">3</span></div>
+    <div class="stat"><span class="label">最高</span><span id="best" class="value">0</span></div>
+  </header>
+
+  <nav class="toolbar">
+    <button id="btn-camera" class="chip" title="切换视角 (C)">视角 · 俯视</button>
+    <button id="btn-pause" class="chip" title="暂停 (空格)">暂停</button>
+    <button id="btn-sound" class="chip" title="声音 (M)">声音 · 开</button>
+  </nav>
+
+  <main id="overlay" class="overlay">
+    <section class="panel" id="panel-start">
+      <h1>3D 贪吃蛇</h1>
+      <p class="sub">吃掉发光的果子，避开墙壁与自己的身体。<br />金色果子限时出现，价值更高。</p>
+      <ul class="keys">
+        <li><kbd>↑↓←→</kbd><kbd>WASD</kbd><span>移动（俯视）</span></li>
+        <li><kbd>←→</kbd><kbd>A D</kbd><span>左 / 右转（追尾）</span></li>
+        <li><kbd>C</kbd><span>切换视角</span></li>
+        <li><kbd>空格</kbd><span>暂停 / 继续</span></li>
+        <li class="touch-only"><kbd>滑动</kbd><span>触屏控制方向</span></li>
+      </ul>
+      <button id="btn-start" class="primary">开始游戏</button>
+    </section>
+
+    <section class="panel hidden" id="panel-pause">
+      <h2>已暂停</h2>
+      <button id="btn-resume" class="primary">继续</button>
+    </section>
+
+    <section class="panel hidden" id="panel-over">
+      <h2>游戏结束</h2>
+      <p class="final">得分 <strong id="final-score">0</strong></p>
+      <p id="new-record" class="record hidden">🏆 新纪录！</p>
+      <button id="btn-restart" class="primary">再来一局</button>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
